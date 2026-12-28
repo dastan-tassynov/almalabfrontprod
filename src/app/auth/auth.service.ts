@@ -1,3 +1,4 @@
+import { API_URL } from '../api/api';
 import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import {HttpClient, HttpHeaders} from '@angular/common/http';
 import { tap } from 'rxjs/operators';
@@ -10,7 +11,7 @@ export type Role = 'USER' | 'ADMIN' | 'SUPERADMIN';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private api = 'https://tissue-story-illustrations-defined.trycloudflare.com/auth';
+  private api = `${API_URL}/auth`;
 
   private roleSubject = new BehaviorSubject<string>('USER');
   role$ = this.roleSubject.asObservable();

@@ -1,3 +1,4 @@
+import { API_URL } from '../api/api';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { TemplateDocument } from './template-document.model';
@@ -6,7 +7,7 @@ import {Observable} from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class DocumentService {
 
-  private api = 'https://tissue-story-illustrations-defined.trycloudflare.com/templates';
+  private api = `${API_URL}/templates`;
 
   constructor(private http: HttpClient) {}
 
@@ -82,16 +83,16 @@ export class DocumentService {
 
   getPublicVerifyInfo(id: string | number) {
     // Обрати внимание на путь, он должен совпадать с Java (VerifyController)
-    return this.http.get(`https://tissue-story-illustrations-defined.trycloudflare.com/api/public/verify/${id}`);
+    return this.http.get(`${API_URL}/api/public/verify/${id}`);
   }
 
   getDocsByOrg(orgName: string): Observable<any[]> {
     // Вызываем наш новый эндпоинт
-    return this.http.get<any[]>(`https://tissue-story-illustrations-defined.trycloudflare.com/api/public/verify/organization/${orgName}`);
+    return this.http.get<any[]>(`${API_URL}/api/public/verify/organization/${orgName}`);
   }
 
   downloadGuestFile(id: number, filename: string) {
-    this.http.get(`https://tissue-story-illustrations-defined.trycloudflare.com/api/public/verify/download/${id}`, {
+    this.http.get(`${API_URL}/api/public/verify/download/${id}`, {
       responseType: 'blob'
     }).subscribe((blob: Blob) => {
       const url = window.URL.createObjectURL(blob);

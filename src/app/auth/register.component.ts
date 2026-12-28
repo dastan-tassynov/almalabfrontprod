@@ -1,3 +1,4 @@
+import { API_URL } from '../api/api';
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -28,7 +29,7 @@ export class RegisterComponent {
 
   register() {
     // Добавляем правильный URL: http://localhost:9090/auth/register
-    this.http.post<any>('https://tissue-story-illustrations-defined.trycloudflare.com/auth/register', this.form).subscribe({
+    this.http.post<any>(`${API_URL}/auth/register`, this.form).subscribe({
       next: res => {
         // Сохраняем данные (проверьте, что бэкенд возвращает token и role)
         if (res.token) localStorage.setItem('token', res.token);
